@@ -1,6 +1,6 @@
 window.ATS_FINDER_CONFIG = {
   apifyActorUrl: "https://apify.com/kdata-works/ats-jobs-monitor",
-  affiliateRef: "",
+  affiliateRef: "g2i118",
   siteOrigin: "https://minjuuuun.github.io/ats-job-feed-finder",
   apifyLink: function(sourceTag) {
     var base = this.apifyActorUrl;
