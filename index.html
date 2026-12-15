@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATS &amp; Job Feed Finder — Live Greenhouse, Ashby &amp; Lever JSON Detector</title>
+<meta name="description" content="Free browser tool to detect any company&#x27;s ATS (Greenhouse, Ashby, Lever, Workable, SmartRecruiters), copy its live JSON jobs API, and browse 2,432 verified feeds.">
+<link rel="canonical" href="https://minjuuuun.github.io/ats-job-feed-finder/">
+<link rel="stylesheet" href="./assets/site.css">
+
+</head>
+<body data-assets="./assets">
+<header class="site-hd"><div class="wrap hd-in">
+  <a class="brand" href="./index.html"><span class="brand-dot" aria-hidden="true"></span>ATS &amp; Job Feed Finder</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="./index.html">Live Finder</a>
+    <a href="./directory.html">Verified Directory</a>
+    <a class="nav-cta" data-apify-cta="nav" href="https://apify.com/kdata-works/ats-jobs-monitor" target="_blank" rel="noopener">Apify Monitor</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<section class="card">
+  <h1>Find Any Company&rsquo;s Public Jobs JSON Feed</h1>
+  <p class="lead">Check which ATS powers a company&rsquo;s careers board, get its live public JSON endpoint, filter current roles, and export CSV in your browser &mdash; zero login or API key required.</p>
+  <form id="probeForm" class="search-row" role="search">
+    <input type="text" id="companyQuery" placeholder="Enter company name, slug, or careers URL (e.g. stripe, openai, https://jobs.ashbyhq.com/linear)" aria-label="Company name, slug, or ATS URL" required>
+    <button type="submit" class="btn btn-primary">Probe ATS Feeds</button>
+  </form>
+  <div class="chips"><span class="chip-lbl">Try live:</span><button type="button" class="chip" data-sample="stripe">stripe</button><button type="button" class="chip" data-sample="openai">openai</button><button type="button" class="chip" data-sample="anthropic">anthropic</button><button type="button" class="chip" data-sample="figma">figma</button><button type="button" class="chip" data-sample="notion">notion</button><button type="button" class="chip" data-sample="linear">linear</button></div>
+  <div class="stats-strip">
+    <span>Verified live boards: <b>2,432</b></span>
+    <span>Snapshot open roles: <b>217,073</b></span>
+    <span>Browser CORS platforms: <b>Greenhouse · Ashby · Lever · SmartRecruiters · Workable</b></span>
+  </div>
+</section>
+<div id="probeResults" aria-live="polite"></div>
+
+<section class="card">
+  <h2>Browse 2,432 Verified Live ATS Feeds</h2>
+  <p class="lead" style="margin-bottom:12px">Every page below was HTTP-verified against public JSON APIs on December 15, 2026 and refreshes live in your browser.</p>
+  <div class="toolbar">
+    <input type="search" id="dirSearch" placeholder="Filter 2,432 companies..." aria-label="Filter verified companies" style="flex:1 1 220px">
+    <select id="dirAts" aria-label="Filter by ATS">
+      <option value="">All ATS (2,432)</option>
+      <option value="ashby">Ashby (1,193)</option>
+      <option value="greenhouse">Greenhouse (663)</option>
+      <option value="lever">Lever (320)</option>
+      <option value="smartrecruiters">SmartRecruiters (255)</option>
+      <option value="workable">Workable (1)</option>
+    </select>
+    <span id="dirMatchCount" class="chip-lbl" style="margin-left:auto">Loading...</span>
+  </div>
+  <div id="dirResults" class="dir-grid"></div>
+</section>
+
+<section class="card">
+  <h2>Supported Public CORS Job Feed Endpoints</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>ATS Vendor</th><th>Public JSON Endpoint Pattern</th><th>Key Fields</th></tr></thead><tbody>
+    <tr><td><b>Greenhouse</b></td><td><code>boards-api.greenhouse.io/v1/boards/{slug}/jobs</code></td><td>Title, departments, location, updated_at, absolute_url</td></tr>
+    <tr><td><b>Ashby</b></td><td><code>api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true</code></td><td>Title, team, remote flag, compensation summary</td></tr>
+    <tr><td><b>Lever</b></td><td><code>api.lever.co/v0/postings/{slug}?mode=json</code></td><td>Title, team, workplaceType, createdAt, hostedUrl</td></tr>
+    <tr><td><b>SmartRecruiters</b></td><td><code>api.smartrecruiters.com/v1/companies/{slug}/postings</code></td><td>Title, department label, city/country, remote flag</td></tr>
+    <tr><td><b>Workable</b></td><td><code>apply.workable.com/api/v1/widget/accounts/{slug}</code></td><td>Title, department, telecommuting flag, published_on</td></tr>
+  </tbody></table></div>
+</section>
+
+</div></main>
+<footer class="site-ft"><div class="wrap">
+  <span>Client-side CORS job board finder · Supports Greenhouse, Ashby, Lever, Workable &amp; SmartRecruiters</span>
+  <span>Automated daily deltas &amp; Recruitee/Personio: <a data-apify-cta="footer" href="https://apify.com/kdata-works/ats-jobs-monitor" target="_blank" rel="noopener">ATS Jobs Monitor</a></span>
+</div></footer>
+<script src="./assets/config.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>
